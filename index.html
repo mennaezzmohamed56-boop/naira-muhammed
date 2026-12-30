@@ -134,7 +134,7 @@ figure img{height:auto}
 <div class="dots"><span><i style="background:#6d1a2a"></i>Burgundy</span><span><i style="background:#ecc5ca"></i>Powder pink</span></div>
 <a href="https://maps.google.com/maps?cid=18091983305044249159" target="_blank" rel="noopener">Open the location</a></section>
 <section id="wish"><form name="messages" method="POST">
-<input type="hidden" name="_subject" value="Wedding message"><p hidden><input name="_honey"></p>
+<input type="hidden" name="access_key" value="dce7687a-26e4-4335-9c5c-848127059eb3"><input type="hidden" name="subject" value="Wedding message"><p hidden><input type="checkbox" name="botcheck"></p>
 <h2 class="script">Leave your message</h2>
 <input name="name" placeholder="Your name · اسمك" aria-label="Your name" required dir="auto">
 <textarea name="message" rows="5" placeholder="Your wishes · مباركتك" aria-label="Your message" required dir="auto"></textarea>
@@ -157,7 +157,7 @@ const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.cl
 document.querySelectorAll('figure').forEach(f=>o.observe(f))}
 const f=document.forms.messages,st=document.getElementById('sent');
 f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;st.textContent='Sending…';
-try{const r=await fetch('https://formsubmit.co/ajax/mennaezzmohamed56@gmail.com',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
+try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
 if(!r.ok||String((await r.json()).success)!=='true')throw 0;f.reset();st.textContent='Thank you! Your message was sent ♥'}
 catch(x){st.textContent='Sorry, it was not sent. Please try again.'}btn.disabled=false};
 </script></body></html>
