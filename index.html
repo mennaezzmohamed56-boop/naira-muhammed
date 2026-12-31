@@ -156,8 +156,10 @@ if('IntersectionObserver'in window){document.documentElement.classList.add('js')
 const o=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.15});
 document.querySelectorAll('figure').forEach(f=>o.observe(f))}
 const f=document.forms.messages,st=document.getElementById('sent');
-f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;st.textContent='Sending…';
+f.onsubmit=async e=>{e.preventDefault();const btn=f.querySelector('button');btn.disabled=true;st.dir='ltr';st.textContent='Sending…';
 try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{Accept:'application/json'},body:new FormData(f)});
-if(!r.ok||String((await r.json()).success)!=='true')throw 0;f.reset();st.textContent='Thank you! Your message was sent ♥'}
-catch(x){st.textContent='Sorry, it was not sent. Please try again.'}btn.disabled=false};
+const d=await r.json().catch(()=>({}));
+if(!r.ok||String(d.success)!=='true')throw{code:r.status,msg:d.message||(d.body&&d.body.message)||''};f.reset();st.textContent='Thank you! Your message was sent ♥'}
+catch(x){const why=x.code===429?'رسايل كتير ورا بعض، استنى دقيقة وجرب تاني':x.code>=500?'خدمة الرسايل فيها عطل مؤقت، جرب بعد شوية':x.code?'خدمة الرسايل رفضت الرسالة، جرب من غير إيموجي':'الرسالة موصلتش للخدمة، اتأكد من النت وجرب تاني';
+st.dir='rtl';st.textContent=why+(x.code?' ('+x.code+(x.msg?': '+x.msg:'')+')':'')}btn.disabled=false};
 </script></body></html>
